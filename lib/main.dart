@@ -1,8 +1,18 @@
+import 'package:businessesapp/core/di_manual.dart';
+import 'package:businessesapp/features/presentation/notifier/business_notifier.dart';
 import 'package:businessesapp/features/presentation/view/business_page.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: getIt<BusinessNotifier>()),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
