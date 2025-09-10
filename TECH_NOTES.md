@@ -15,3 +15,8 @@ The Core is for common components or classes, that are used throughout the entir
 
 The Features Modules houses the Modules in this case Module. 
 It has the data and the presentation. well seprated in a very simple way. Presentaion has to do with everything view related whle data has to do with everything data.
+
+
+State MAnagement 
+Provider because, it is easier for me to write. adn because this is a very simple project. I could use just setstate. I just wanted to show some state management process.
+
