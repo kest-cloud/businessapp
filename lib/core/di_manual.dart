@@ -1,5 +1,6 @@
-import 'package:businessesapp/features/data/datasource/repository/business_datasource.dart';
+import 'package:businessesapp/features/data/datasource/business_datasource.dart';
 import 'package:businessesapp/features/data/datasource/repository/business_repo.dart';
+import 'package:businessesapp/features/data/datasource/repository/localstorage.dart';
 import 'package:businessesapp/features/data/repository/business_repo.dart';
 import 'package:businessesapp/features/presentation/notifier/business_notifier.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -28,6 +29,10 @@ Future<void> setUp() async {
     () => fluttersecuredstorage,
   );
 
+  getIt.registerLazySingleton<LocalStorage>(
+    () => LocalStorageImpl(secureStorage: getIt()),
+  );
+
   // datasource
 
   getIt.registerLazySingleton<BusinessRemoteDatasource>(
@@ -37,7 +42,10 @@ Future<void> setUp() async {
   // repo
 
   getIt.registerLazySingleton<BusinessRepository>(
-    () => BusinessRepositoryImpl(remoteDatasource: getIt()),
+    () => BusinessRepositoryImpl(
+      remoteDatasource: getIt(),
+      localStorage: getIt(),
+    ),
   );
 
   ////////////

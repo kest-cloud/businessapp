@@ -1,0 +1,2 @@
+/Users/kest/Documents/kest/practice/businessesapp/android/app/.cxx/Debug/6014374x/x86/CMakeFiles/edit_cache.dir
+/Users/kest/Documents/kest/practice/businessesapp/android/app/.cxx/Debug/6014374x/x86/CMakeFiles/rebuild_cache.dir

@@ -1,20 +1,15 @@
-import 'dart:convert';
-
 import 'package:businessesapp/features/data/repository/business_repo.dart';
 import 'package:businessesapp/features/data/repository/entity/business_model.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter/material.dart';
 
 class BusinessNotifier extends ChangeNotifier {
   final BusinessRepository _repository;
 
-  final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
-
   BusinessNotifier(this._repository);
 
   List<Business>? businessList;
-  set setBusinessList(List<Business>? businessList) {
-    businessList = businessList;
+  set setBusinessList(List<Business>? businessListt) {
+    businessList = businessListt;
     notifyListeners();
   }
 
@@ -31,12 +26,14 @@ class BusinessNotifier extends ChangeNotifier {
     final data = await _repository.getBusinessCards();
     data.fold(
       (failure) {
+        print(failure);
         setWithStates(WithStates.error);
         notifyListeners();
       },
       (right) {
         setBusinessList = right;
-        secureStorage.write(key: "businessList", value: jsonEncode(right));
+        print(right);
+        print(businessList);
         setWithStates(WithStates.success);
         notifyListeners();
       },

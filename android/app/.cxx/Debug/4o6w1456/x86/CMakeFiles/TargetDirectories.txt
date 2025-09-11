@@ -1,0 +1,2 @@
+/Users/kest/Documents/kest/walure/businessesapp/android/app/.cxx/Debug/4o6w1456/x86/CMakeFiles/edit_cache.dir
+/Users/kest/Documents/kest/walure/businessesapp/android/app/.cxx/Debug/4o6w1456/x86/CMakeFiles/rebuild_cache.dir

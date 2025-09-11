@@ -3,5 +3,6 @@ import 'package:businessesapp/features/data/repository/entity/business_model.dar
 import 'package:dartz/dartz.dart';
 
 abstract class BusinessRepository {
+  List<Business>? businessesRepo;
   Future<Either<Failure, List<Business>>> getBusinessCards();
 }

@@ -1,0 +1,2 @@
+/Users/kest/Documents/kest/walure/businessesapp/android/app/.cxx/RelWithDebInfo/3n5y4y6g/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/kest/Documents/kest/walure/businessesapp/android/app/.cxx/RelWithDebInfo/3n5y4y6g/armeabi-v7a/CMakeFiles/rebuild_cache.dir
