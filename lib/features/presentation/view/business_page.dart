@@ -14,70 +14,74 @@ class BusinessPage extends StatefulWidget {
 
 final callerValue = getIt<BusinessRepository>();
 
-@override
-void initState() {
-  getBusinessCards();
-}
-
-Future<void> getBusinessCards() async {
-  final caller = getIt<BusinessNotifier>();
-  await caller.getBusinessCards();
-}
-
 class _BusinessPageState extends State<BusinessPage> {
+  @override
+  void initState() {
+    super.initState();
+    loadBusinessCards();
+  }
+
+  Future<void> loadBusinessCards() async {
+    final caller = getIt<BusinessNotifier>();
+
+    // Check if repository has cached data
+    final cachedData = callerValue.businessesRepo;
+
+    if (cachedData != null && cachedData.isNotEmpty) {
+      // Load from repository
+      caller.setBusinessList = cachedData;
+    } else {
+      await caller.getBusinessCards();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // getBusinessCards();
     return Consumer<BusinessNotifier>(
       builder: (context, businessValue, _) {
         print(businessValue.businessList);
-        return RefreshIndicator(
-          onRefresh: () async {
-            await getBusinessCards();
-          },
-          child: Scaffold(
-            appBar: AppBar(
-              title: InkWell(
-                onTap: () {
-                  getBusinessCards();
-                },
-                child: Text("Business Cards"),
-              ),
-            ),
-            body: Container(
-              height: MediaQuery.of(context).size.height,
-              width: MediaQuery.of(context).size.width,
+        return Scaffold(
+          appBar: AppBar(title: InkWell(child: Text("Business Cards"))),
+          body: Container(
+            height: MediaQuery.of(context).size.height,
+            width: MediaQuery.of(context).size.width,
 
-              child: Column(
-                children: [
-                  SizedBox(height: 30),
-                  if (businessValue.withStates.isLoading) ...[
-                    CircularProgressIndicator(),
-                  ] else if (businessValue.withStates.isError) ...[
-                    Text("Error loading list"),
-                  ] else if (businessValue.withStates.isSuccess &&
-                      (businessValue.businessList ?? []).isNotEmpty) ...[
-                    Container(
-                      height: 400,
-                      width: 360,
-                      child: ListView.separated(
-                        padding: EdgeInsets.all(16),
-                        itemCount: businessValue.businessList?.length ?? 0,
-                        separatorBuilder:
-                            (context, index) => SizedBox(height: 16),
-                        itemBuilder: (context, i) {
-                          final business = businessValue.businessList?[i];
+            child: Column(
+              children: [
+                SizedBox(height: 30),
+                if (businessValue.withStates.isLoading) ...[
+                  CircularProgressIndicator(),
+                ] else if (businessValue.withStates.isError) ...[
+                  Text("Error loading list"),
+                  SizedBox(height: 20),
+                  InkWell(
+                    onTap: () {
+                      loadBusinessCards();
+                    },
+                    child: Text("retry"),
+                  ),
+                ] else if (businessValue.withStates.isSuccess &&
+                    (businessValue.businessList ?? []).isNotEmpty) ...[
+                  Container(
+                    height: 400,
+                    width: 360,
+                    child: ListView.separated(
+                      padding: EdgeInsets.all(16),
+                      itemCount: businessValue.businessList?.length ?? 0,
+                      separatorBuilder:
+                          (context, index) => SizedBox(height: 16),
+                      itemBuilder: (context, i) {
+                        final business = businessValue.businessList?[i];
 
-                          print(business);
-                          return ReUsaableCard(business: business);
-                        },
-                      ),
+                        return ReUsaableCard(business: business);
+                      },
                     ),
-                  ] else if ((businessValue.businessList ?? []).isNotEmpty) ...[
-                    Text("no"),
-                  ],
+                  ),
+                ] else if ((businessValue.businessList ?? []).isNotEmpty) ...[
+                  Text("no"),
                 ],
-              ),
+              ],
             ),
           ),
         );

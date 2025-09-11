@@ -26,14 +26,11 @@ class BusinessNotifier extends ChangeNotifier {
     final data = await _repository.getBusinessCards();
     data.fold(
       (failure) {
-        print(failure);
         setWithStates(WithStates.error);
         notifyListeners();
       },
       (right) {
         setBusinessList = right;
-        print(right);
-        print(businessList);
         setWithStates(WithStates.success);
         notifyListeners();
       },

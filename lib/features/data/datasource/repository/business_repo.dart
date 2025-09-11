@@ -28,6 +28,7 @@ class BusinessRepositoryImpl implements BusinessRepository {
       var response = await remoteDatasource.getBusinessCards();
 
       final businesses = response.map((e) => Business.fromJson(e)).toList();
+
       localStorage.saveSecureString(
         key: "businessList",
         value: jsonEncode(businesses),
@@ -36,11 +37,16 @@ class BusinessRepositoryImpl implements BusinessRepository {
       final businessesString = await localStorage.getSecureString(
         key: "businessList",
       );
-      print(businesses);
-      businessesRepo = await jsonDecode(businessesString ?? "") ?? [];
+
+      businessesRepo =
+          (jsonDecode(businessesString ?? "") as List<dynamic>)
+              .map((e) => Business.fromJson(e))
+              .toList();
       return Right(businesses);
     } catch (e) {
-      return Left(Failure());
+      print(e);
+      print(e);
+      return Left(Failure(message: e.toString()));
     }
   }
 }
